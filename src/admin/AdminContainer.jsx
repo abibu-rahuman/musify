@@ -1,22 +1,13 @@
-import React, { useContext } from 'react'
+import React from "react";
+import { MdAddCircleOutline, MdLibraryMusic, MdOutlineAlbum } from "react-icons/md";
+import SideLayout from "../components/SideLayout";
 
-import AdminSlidebar from './AdminSlidebar'
+const links = [
+  { to: "/admin", label: "Create album", icon: <MdOutlineAlbum size={20} />, end: true },
+  { to: "/admin/addsongs", label: "Add songs", icon: <MdAddCircleOutline size={20} /> },
+  { to: "/admin/manage", label: "Manage albums", icon: <MdLibraryMusic size={20} /> },
+];
 
-import AdminContent from './AdminContent'
-import { myGarage } from '../Context/AuthContext'
+const AdminContainer = () => <SideLayout links={links} />;
 
-const AdminContainer = () => {
-
-   let {songs,setSongs,isPlaying,setIsPlaying}=useContext(myGarage);
-
-  return (
-    <>
-    <section className='w-full h-[calc(100vh-70px)] flex  bg-slate-800'>
-    <AdminSlidebar/>
-    <AdminContent/>
-    </section>
-    </>
-  )
-}
-
-export default AdminContainer
+export default AdminContainer;
