@@ -1,40 +1,13 @@
-import React from 'react'
-import AlbumSidebar from './AlbumSidebar'
-import AlbumContent from './AlbumContent'
-import AuthContext from '../Context/AuthContext'
-import { myGarage } from '../Context/AuthContext'
-import { useContext } from 'react'
+import React from "react";
+import { MdQueueMusic } from "react-icons/md";
+import { SiApplemusic } from "react-icons/si";
+import SideLayout from "../components/SideLayout";
 
-const AlbumContainer = () => {
-  const {
-    currentSongIndex,
-    setCurrentSongIndex,
-    songs,
-    isPlaying,
-    setIsPlaying
-  } = useContext(myGarage);
-  return (
-    <>
-    <section className='w-full h-[calc(100vh-70px)] flex  bg-slate-800'>
-    <AlbumSidebar/>
-    <AlbumContent/>
-    </section>
-    <AuthContext/>
-    {currentSongIndex !== null && (
-        <CustomAudioPlayer
-          songs={songs}
-          isPlaying={isPlaying}
-          currentSongIndex={currentSongIndex}
-          onPlayPauseChange={setIsPlaying}
-          onSongChange={setCurrentSongIndex}
-          songUrlKey="url"
-          songNameKey="title"
-          songThumbnailKey="thumbnail" 
-          songSingerKey="singer"
-        />
-      )}
-    </>
-  )
-}
+const links = [
+  { to: "/", label: "Albums", icon: <SiApplemusic />, end: true },
+  { to: "/playlists", label: "My playlists", icon: <MdQueueMusic size={20} /> },
+];
 
-export default AlbumContainer
+const AlbumContainer = () => <SideLayout links={links} />;
+
+export default AlbumContainer;
