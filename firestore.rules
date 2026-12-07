@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/user_profile/$(request.auth.uid))
+        && get(/databases/$(database)/documents/user_profile/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Albums (and the songs inside them): everyone can read, only admins can write.
+    match /music_musify/{albumId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // User profiles: owner can read/write their own, but cannot make themselves admin.
+    match /user_profile/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'user';
+      allow update: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == resource.data.role;
+    }
+
+    // Playlists: private to their owner.
+    match /playlists/{playlistId} {
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow read, update, delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}
